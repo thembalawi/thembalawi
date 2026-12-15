@@ -1,44 +1,24 @@
-<h2 align="left">Hey, It's Mohammed (Meslzy)</h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lockup-dark.svg">
+  <img alt="mbalawi." src="assets/lockup-light.svg" height="36">
+</picture>
 
-> Software Engineer, Streamer, Gamer, and a chess player.
+I make browser extensions, developer tools and apps. Everything is at [mbalawi.com](https://mbalawi.com).
 
----
+### Open source
 
-<h3 align="left">Chess Stats</h3>
+- [dun](https://github.com/thembalawi/dun): a typed task runner for Bun, with every task in one `do.ts`.
+- [electron-as-wallpaper](https://github.com/thembalawi/electron-as-wallpaper): set an Electron window as the desktop wallpaper, behind the icons.
+- [tauri-plugin-wallpaper](https://github.com/thembalawi/tauri-plugin-wallpaper): make a Tauri window the desktop wallpaper, behind the icons.
+- [wrpc](https://github.com/thembalawi/wrpc): an end-to-end type-safe WebSocket framework with rooms, state and schema validation.
 
-<p align="left">
-  <img alt="bullet" src="https://img.shields.io/badge/🚀 bullet-2293-151515?style=for-the-badge&labelColor=151515"/>
-  <img alt="blitz" src="https://img.shields.io/badge/⚡ blitz-1993-151515?style=for-the-badge&labelColor=151515"/>
-  <img alt="rapid" src="https://img.shields.io/badge/⏳ rapid-2063-151515?style=for-the-badge&labelColor=151515"/>
-</p>
+### Products
 
----
+- [Push](https://mbalawi.com/push): send a notification to a person's browser with one HTTP request.
+- [Relay](https://mbalawi.com/relay): let AI assistants call tools in your app, with no server to run. In development.
+- [YouTube Unsubscribe All](https://mbalawi.com/youtube-unsubscribe-all): clear out your YouTube subscriptions in one run.
+- [Auto Refresh Timer](https://mbalawi.com/auto-refresh-timer): reload any tab on a timer.
+- [Bulk Delete for ChatGPT](https://mbalawi.com/bulk-delete-for-chatgpt): clean up your ChatGPT history in one run.
+- [DOM Runner](https://mbalawi.com/dom-runner): run your code when the page is ready, clean up when it is not.
 
-<p align="left">
-  <img alt="top-langs" src="https://github-readme-stats.vercel.app/api/top-langs/?username=meslzy&theme=dark&hide_border=true&include_all_commits=false&count_private=false&layout=compact"/>
-</p>
-
----
-
-<h3 align="left">Where to find me</h3>
-
-<p align="left">
-  <a href="https://twitch.tv/meslzy" target="blank">
-    <img alt="Twitch" src="https://img.shields.io/badge/Twitch-151515?style=for-the-badge&logo=twitch&logoColor=white">
-  </a>
-  <a href="https://twitter.com/meslzy" target="blank">
-    <img alt="Twitter" src="https://img.shields.io/badge/Twitter-151515?style=for-the-badge&logo=twitter&logoColor=white">
-  </a>
-  <a href="https://instagram.com/meslzy" target="blank">
-    <img alt="Instagram" src="https://img.shields.io/badge/Instagram-151515?style=for-the-badge&logo=instagram&logoColor=white">
-  </a>
-</p>
-
----
-
-<h4 align="left">Last readme update: 9&#x2F;22&#x2F;2026, 8:41:12 PM</h4>
-
-<p align="left">
-  <img alt="Stars" src="https://img.shields.io/github/stars/meslzy/meslzy?style=for-the-badge&labelColor=151515&color=151515"/>
-  <img alt="Forks" src="https://img.shields.io/github/forks/meslzy/meslzy?style=for-the-badge&labelColor=151515&color=151515"/>
-</p>
+Write to me: [the@mbalawi.com](mailto:the@mbalawi.com)
