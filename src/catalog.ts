@@ -94,3 +94,60 @@ export const parseStats = (markdown: string): Stat[] => {
 			: [],
 	);
 };
+
+/** Stats per product slug from `https://mbalawi.com/stats.json`, or null when the body is not version 1 of the feed. */
+export const parseStatsFeed = (body: unknown): Map<string, Stat[]> | null => {
+	if (
+		typeof body !== "object"
+		|| body === null
+		|| (
+			body as {
+				version?: unknown;
+			}
+		).version !== 1
+	) {
+		return null;
+	}
+
+	const products = (
+		body as {
+			products?: unknown;
+		}
+	).products;
+
+	if (!Array.isArray(products)) {
+		return null;
+	}
+
+	const feed = new Map<string, Stat[]>();
+
+	for (const product of products as {
+		slug?: unknown;
+		stats?: unknown;
+	}[]) {
+		if (typeof product.slug !== "string" || !Array.isArray(product.stats)) {
+			continue;
+		}
+
+		feed.set(
+			product.slug,
+			(
+				product.stats as {
+					label?: unknown;
+					display?: unknown;
+				}[]
+			).flatMap((stat) =>
+				typeof stat.label === "string" && typeof stat.display === "string"
+					? [
+							{
+								label: stat.label,
+								value: stat.display,
+							},
+						]
+					: [],
+			),
+		);
+	}
+
+	return feed;
+};

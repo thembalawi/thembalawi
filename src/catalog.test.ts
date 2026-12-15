@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseGithubRepo, parseSections, parseStats, parseStatus, slugOf } from "./catalog.ts";
+import { parseGithubRepo, parseSections, parseStats, parseStatsFeed, parseStatus, slugOf } from "./catalog.ts";
 
 const PROJECTS = `# Projects
 
@@ -115,5 +115,45 @@ describe("parseStats", () => {
 
 	test("answers none for a page without stats", () => {
 		expect(parseStats("- Status: Live\n- Kind: App")).toEqual([]);
+	});
+});
+
+describe("parseStatsFeed", () => {
+	test("reads each product's stats as label and display", () => {
+		expect(
+			parseStatsFeed({
+				generatedAt: "2026-12-15T06:00:00Z",
+				products: [
+					{
+						slug: "youtube-unsubscribe-all",
+						stats: [
+							{
+								display: "41,000+",
+								label: "Users",
+								measuredAt: "2026-12-14T00:00:00Z",
+								metric: "users",
+								value: 41_495,
+							},
+						],
+					},
+				],
+				version: 1,
+			})?.get("youtube-unsubscribe-all"),
+		).toEqual([
+			{
+				label: "Users",
+				value: "41,000+",
+			},
+		]);
+	});
+
+	test("answers null for anything but version 1", () => {
+		expect(parseStatsFeed("<html>")).toBeNull();
+		expect(
+			parseStatsFeed({
+				products: [],
+				version: 2,
+			}),
+		).toBeNull();
 	});
 });

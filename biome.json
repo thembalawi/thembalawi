@@ -3,7 +3,8 @@
 	"files": {
 		"includes": [
 			"**",
-			"!assets/**/*.svg"
+			"!assets/**/*.svg",
+			"!readme.md"
 		]
 	},
 	"vcs": {

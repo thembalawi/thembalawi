@@ -1,4 +1,12 @@
-import { parseGithubRepo, parseSections, parseStats, parseStatus, slugOf } from "./catalog.ts";
+import {
+	parseGithubRepo,
+	parseSections,
+	parseStats,
+	parseStatsFeed,
+	parseStatus,
+	type Stat,
+	slugOf,
+} from "./catalog.ts";
 import { type Group, LIVE_DETAIL, type Row, renderReadme, repoDetail, statsDetail } from "./render.ts";
 
 const SITE = "https://mbalawi.com";
@@ -76,14 +84,32 @@ const repoFacts = async (repo: string) => {
 };
 
 /** A listing the site does not mark Live is left out. */
-const siteRow = async (listing: { name: string; page: string; line: string }): Promise<Row | null> => {
+/** The public stats feed; null until mbalawi.com serves it, and the facts rows of each page stand in. */
+const fetchStatsFeed = async (): Promise<Map<string, Stat[]> | null> => {
+	const response = await fetch(`${SITE}/stats.json`);
+
+	if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
+		return null;
+	}
+
+	return parseStatsFeed(await response.json());
+};
+
+const siteRow = async (
+	listing: {
+		name: string;
+		page: string;
+		line: string;
+	},
+	feed: Map<string, Stat[]> | null,
+): Promise<Row | null> => {
 	const markdown = await fetchText(`${listing.page}.md`);
 
 	if (!parseStatus(markdown)?.live) {
 		return null;
 	}
 
-	const stats = parseStats(markdown);
+	const stats = feed ? (feed.get(slugOf(listing.page)) ?? []) : parseStats(markdown);
 	const repo = parseGithubRepo(markdown);
 	const detail = stats.length > 0 ? statsDetail(stats) : repo ? repoDetail(await repoFacts(repo)) : LIVE_DETAIL;
 
@@ -103,9 +129,13 @@ export const buildGroups = async (): Promise<Group[]> => {
 		throw new Error(`${SITE}/projects.md lists no projects`);
 	}
 
+	const feed = await fetchStatsFeed();
+
 	return Promise.all(
 		sections.map(async (section) => ({
-			rows: (await Promise.all(section.listings.map(siteRow))).filter((row): row is Row => row !== null),
+			rows: (await Promise.all(section.listings.map((listing) => siteRow(listing, feed)))).filter(
+				(row): row is Row => row !== null,
+			),
 			title: section.title === CODE_SECTION ? CODE_TITLE : section.title,
 		})),
 	);
