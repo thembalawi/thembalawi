@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Push">
+	<rect width="96" height="96" fill="#121315"/>
+	<path fill="#F2EFEA" d="M21 39a21 21 0 0 1 42 0V57L72 66H12L21 57z"/>
+	<path fill="#F2EFEA" d="M33 72h18a9 9 0 0 1-18 0z"/>
+	<path fill="#121315" d="M54 27a15 15 0 1 0 30 0a15 15 0 1 0-30 0z"/>
+	<path fill="#507AFD" d="M60 27a9 9 0 1 0 18 0a9 9 0 1 0-18 0z"/>
+</svg>

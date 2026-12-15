@@ -40,13 +40,34 @@ const fetchText = async (url: string): Promise<string> => {
 	return response.text();
 };
 
-const iconOf = async (slug: string): Promise<string> => {
-	const url = `${SITE}/media/${slug}/icon.svg`;
-	const response = await fetch(url, {
-		method: "HEAD",
-	});
+const ICON_DIR = "assets/icons";
 
-	return response.ok && response.headers.get("content-type")?.includes("image/svg+xml") ? url : FALLBACK_ICON;
+const ICON_MAX_BYTES = 64 * 1024;
+
+const root = new URL("../", import.meta.url);
+
+/** Keeps a copy of the product icon in this repo: GitHub draws a grey box behind proxied outside images, but not behind its own. */
+const iconOf = async (slug: string): Promise<string> => {
+	const response = await fetch(`${SITE}/media/${slug}/icon.svg`);
+
+	if (!response.ok || !response.headers.get("content-type")?.includes("image/svg+xml")) {
+		return FALLBACK_ICON;
+	}
+
+	const svg = await response.text();
+
+	if (svg.length > ICON_MAX_BYTES) {
+		return FALLBACK_ICON;
+	}
+
+	const path = `${ICON_DIR}/${slug}.svg`;
+	const file = Bun.file(new URL(path, root));
+
+	if (!(await file.exists()) || (await file.text()) !== svg) {
+		await Bun.write(file, svg);
+	}
+
+	return path;
 };
 
 const repoFacts = async (repo: string) => {
@@ -142,8 +163,17 @@ export const buildGroups = async (): Promise<Group[]> => {
 };
 
 if (import.meta.main) {
-	const path = new URL("../readme.md", import.meta.url).pathname;
-	const next = renderReadme(await buildGroups());
+	const path = new URL("readme.md", root).pathname;
+	const groups = await buildGroups();
+	const used = new Set(groups.flatMap((group) => group.rows.map((row) => row.icon)));
+
+	for await (const name of new Bun.Glob("*.svg").scan(new URL(ICON_DIR, root).pathname)) {
+		if (!used.has(`${ICON_DIR}/${name}`)) {
+			await Bun.file(new URL(`${ICON_DIR}/${name}`, root)).delete();
+		}
+	}
+
+	const next = renderReadme(groups);
 	const current = await Bun.file(path)
 		.text()
 		.catch(() => "");

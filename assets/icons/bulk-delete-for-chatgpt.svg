@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Bulk Delete for ChatGPT">
+	<rect width="96" height="96" fill="#121315"/>
+	<path fill="#F2EFEA" d="M18 12h42a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H30L12 78V18a6 6 0 0 1 6-6z"/>
+	<path fill="#121315" d="M24 24h30v6H24zM24 36h18v6H24z"/>
+	<path fill="#121315" d="M48 70.5a22.5 22.5 0 1 0 45 0a22.5 22.5 0 1 0-45 0z"/>
+	<path fill="#C583F3" d="M64.5 58.5L82.5 76.5A4.243 4.243 0 0 1 76.5 82.5L58.5 64.5A4.243 4.243 0 0 1 64.5 58.5zM76.5 58.5A4.243 4.243 0 0 1 82.5 64.5L64.5 82.5A4.243 4.243 0 0 1 58.5 76.5z"/>
+</svg>

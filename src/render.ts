@@ -45,7 +45,7 @@ export const statsDetail = (
 		value: string;
 	}[],
 ): string => {
-	return stats.map(statText).join("<br>");
+	return stats.map(statText).join("&nbsp;·&nbsp;");
 };
 
 export const repoDetail = (facts: { language: string | null; stars: number; release: string | null }): string => {
@@ -59,18 +59,15 @@ export const repoDetail = (facts: { language: string | null; stars: number; rele
 };
 
 const renderRow = (row: Row): string => {
-	return [
-		"<tr>",
-		`<td width="100%"><a href="${escapeHtml(row.url)}"><img align="left" src="${escapeHtml(row.icon)}" width="40" height="40" alt=""></a><a href="${escapeHtml(row.url)}"><b>${escapeHtml(row.name)}</b></a><br>${escapeHtml(sentenceCase(row.line))}</td>`,
-		`<td>${row.detail}</td>`,
-		"</tr>",
-	].join("\n");
+	return `<p><a href="${escapeHtml(row.url)}"><img align="left" src="${escapeHtml(row.icon)}" width="44" height="44" alt=""></a><a href="${escapeHtml(row.url)}"><b>${escapeHtml(row.name)}</b></a>&emsp;${row.detail}<br>${escapeHtml(sentenceCase(row.line))}</p>`;
 };
 
 const renderGroup = (group: Group): string => {
 	return [
-		`<tr><th colspan="2" align="left">${escapeHtml(group.title)}</th></tr>`,
+		`### ${escapeHtml(group.title)}`,
+		"",
 		...group.rows.map(renderRow),
+		"",
 	].join("\n");
 };
 
@@ -83,10 +80,7 @@ export const renderReadme = (groups: Group[]): string => {
 		"",
 		"I make browser extensions, developer tools and apps. Everything is at [mbalawi.com](https://mbalawi.com).",
 		"",
-		"<table>",
 		...groups.filter((group) => group.rows.length > 0).map(renderGroup),
-		"</table>",
-		"",
 		"Write to me: [the@mbalawi.com](mailto:the@mbalawi.com)",
 	].join("\n")}\n`;
 };

@@ -5,39 +5,23 @@
 
 I make browser extensions, developer tools and apps. Everything is at [mbalawi.com](https://mbalawi.com).
 
-<table>
-<tr><th colspan="2" align="left">Products</th></tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/serverk"><img align="left" src="https://mbalawi.com/media/serverk/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/serverk"><b>Serverk</b></a><br>Game servers and bot hosting for Arab gaming communities.</td>
-<td><img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live</td>
-</tr>
-<tr><th colspan="2" align="left">Apps</th></tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/push"><img align="left" src="https://mbalawi.com/media/push/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/push"><b>Push</b></a><br>Send a notification to a person's browser with one HTTP request.</td>
-<td><img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live</td>
-</tr>
-<tr><th colspan="2" align="left">Extensions</th></tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/youtube-unsubscribe-all"><img align="left" src="https://mbalawi.com/media/youtube-unsubscribe-all/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/youtube-unsubscribe-all"><b>YouTube Unsubscribe All</b></a><br>Clear out your YouTube subscriptions in one run.</td>
-<td>41,000+&nbsp;users<br>4.9 of 5</td>
-</tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/auto-refresh-timer"><img align="left" src="https://mbalawi.com/media/auto-refresh-timer/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/auto-refresh-timer"><b>Auto Refresh Timer</b></a><br>Reload any tab on a timer.</td>
-<td><img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live</td>
-</tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/bulk-delete-for-chatgpt"><img align="left" src="https://mbalawi.com/media/bulk-delete-for-chatgpt/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/bulk-delete-for-chatgpt"><b>Bulk Delete for ChatGPT</b></a><br>Clean up your ChatGPT history in one run.</td>
-<td><img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live</td>
-</tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/dom-runner"><img align="left" src="https://mbalawi.com/media/dom-runner/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/dom-runner"><b>DOM Runner</b></a><br>Run your code when the page is ready, clean up when it is not.</td>
-<td><img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live</td>
-</tr>
-<tr><th colspan="2" align="left">Open source</th></tr>
-<tr>
-<td width="100%"><a href="https://mbalawi.com/dun"><img align="left" src="https://mbalawi.com/media/dun/icon.svg" width="40" height="40" alt=""></a><a href="https://mbalawi.com/dun"><b>dun</b></a><br>A typed task runner for Bun, with every task in one do.ts.</td>
-<td>TypeScript&nbsp;·&nbsp;v0.1.1</td>
-</tr>
-</table>
+### Products
+
+<p><a href="https://mbalawi.com/serverk"><img align="left" src="assets/icons/serverk.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/serverk"><b>Serverk</b></a>&emsp;<img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live<br>Game servers and bot hosting for Arab gaming communities.</p>
+
+### Apps
+
+<p><a href="https://mbalawi.com/push"><img align="left" src="assets/icons/push.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/push"><b>Push</b></a>&emsp;<img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live<br>Send a notification to a person's browser with one HTTP request.</p>
+
+### Extensions
+
+<p><a href="https://mbalawi.com/youtube-unsubscribe-all"><img align="left" src="assets/icons/youtube-unsubscribe-all.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/youtube-unsubscribe-all"><b>YouTube Unsubscribe All</b></a>&emsp;41,000+&nbsp;users&nbsp;·&nbsp;4.9 of 5<br>Clear out your YouTube subscriptions in one run.</p>
+<p><a href="https://mbalawi.com/auto-refresh-timer"><img align="left" src="assets/icons/auto-refresh-timer.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/auto-refresh-timer"><b>Auto Refresh Timer</b></a>&emsp;<img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live<br>Reload any tab on a timer.</p>
+<p><a href="https://mbalawi.com/bulk-delete-for-chatgpt"><img align="left" src="assets/icons/bulk-delete-for-chatgpt.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/bulk-delete-for-chatgpt"><b>Bulk Delete for ChatGPT</b></a>&emsp;<img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live<br>Clean up your ChatGPT history in one run.</p>
+<p><a href="https://mbalawi.com/dom-runner"><img align="left" src="assets/icons/dom-runner.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/dom-runner"><b>DOM Runner</b></a>&emsp;<img src="assets/live.svg" width="8" height="8" alt="">&nbsp;Live<br>Run your code when the page is ready, clean up when it is not.</p>
+
+### Open source
+
+<p><a href="https://mbalawi.com/dun"><img align="left" src="assets/icons/dun.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/dun"><b>dun</b></a>&emsp;TypeScript&nbsp;·&nbsp;v0.1.1<br>A typed task runner for Bun, with every task in one do.ts.</p>
 
 Write to me: [the@mbalawi.com](mailto:the@mbalawi.com)
