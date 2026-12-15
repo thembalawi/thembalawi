@@ -61,8 +61,7 @@ export const repoDetail = (facts: { language: string | null; stars: number; rele
 const renderRow = (row: Row): string => {
 	return [
 		"<tr>",
-		`<td width="48"><a href="${escapeHtml(row.url)}"><img src="${escapeHtml(row.icon)}" width="40" height="40" alt=""></a></td>`,
-		`<td><a href="${escapeHtml(row.url)}"><b>${escapeHtml(row.name)}</b></a><br>${escapeHtml(sentenceCase(row.line))}</td>`,
+		`<td width="100%"><a href="${escapeHtml(row.url)}"><img align="left" src="${escapeHtml(row.icon)}" width="40" height="40" alt=""></a><a href="${escapeHtml(row.url)}"><b>${escapeHtml(row.name)}</b></a><br>${escapeHtml(sentenceCase(row.line))}</td>`,
 		`<td>${row.detail}</td>`,
 		"</tr>",
 	].join("\n");
@@ -70,7 +69,7 @@ const renderRow = (row: Row): string => {
 
 const renderGroup = (group: Group): string => {
 	return [
-		`<tr><th colspan="3" align="left">${escapeHtml(group.title)}</th></tr>`,
+		`<tr><th colspan="2" align="left">${escapeHtml(group.title)}</th></tr>`,
 		...group.rows.map(renderRow),
 	].join("\n");
 };
