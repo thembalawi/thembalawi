@@ -1,12 +1,12 @@
 import opentype from "opentype.js";
 
-const WORKSPACE = new URL("../../", import.meta.url).pathname;
+const WORKSPACE = new URL("../../../", import.meta.url).pathname;
 
-const FONT = `${WORKSPACE}mbalawi.com/design/web/assets/fonts/schibsted-grotesk/SchibstedGrotesk-Medium.ttf`;
+const FONT = `${WORKSPACE}thembalawi/mbalawi-com/design/web/assets/fonts/schibsted-grotesk/SchibstedGrotesk-Medium.ttf`;
 
-const LOCKUP = `${WORKSPACE}brand/vector/lockup.svg`;
+const LOCKUP = `${WORKSPACE}tome/brand/vector/lockup.svg`;
 
-const MARK = `${WORKSPACE}brand/vector/mark.svg`;
+const MARK = `${WORKSPACE}tome/brand/vector/mark.svg`;
 
 const INK = "#121315";
 
