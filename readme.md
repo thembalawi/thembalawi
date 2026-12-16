@@ -23,5 +23,7 @@ I make browser extensions, developer tools and apps. Everything is at [mbalawi.c
 ### Open source
 
 <p><a href="https://mbalawi.com/dun"><img align="left" src="assets/icons/dun.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/dun"><b>dun</b></a>&emsp;TypeScript&nbsp;·&nbsp;v0.1.1<br>A typed task runner for Bun, with every task in one do.ts.</p>
+<p><a href="https://mbalawi.com/electron-as-wallpaper"><img align="left" src="assets/icons/electron-as-wallpaper.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/electron-as-wallpaper"><b>electron-as-wallpaper</b></a>&emsp;TypeScript&nbsp;·&nbsp;★&nbsp;95&nbsp;·&nbsp;v3.0.0<br>Set an Electron window as the desktop wallpaper, behind the icons.</p>
+<p><a href="https://mbalawi.com/tauri-plugin-wallpaper"><img align="left" src="assets/icons/tauri-plugin-wallpaper.svg" width="44" height="44" alt=""></a><a href="https://mbalawi.com/tauri-plugin-wallpaper"><b>tauri-plugin-wallpaper</b></a>&emsp;Rust&nbsp;·&nbsp;★&nbsp;47&nbsp;·&nbsp;v5.0.0<br>Make a Tauri window the desktop wallpaper, behind the icons.</p>
 
 Write to me: [the@mbalawi.com](mailto:the@mbalawi.com)
